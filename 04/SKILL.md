@@ -122,3 +122,8 @@ python3 "$SKILL_DIR/scripts/build_result_json.py" \
 2. **双校验闭环**：交付前必须依次运行 `scripts/audit_route_topology.py`（拓扑与参数溯源）与 `scripts/render_and_audit_svg.py`（SVG 可编辑性与越界检查），全部通过后再输出最终文件。
 3. **双交付标准**：同时交付分层可编辑 SVG 源文件与高清导出件（PNG/PDF）。
 4. **异常处置**：输入材料缺失或存在参数冲突时，保留冲突记录并在交付说明中显式标注，不擅自覆盖原文事实。
+
+
+## 使用增益与核心创新点（对比基础 Agent）
+- **质量与效率增益**：相比基础 Agent 容易丢失设备参数、混淆步骤顺序或生成不可编辑图片，本 Skill 通过拓扑连通性审计与参数溯源表确保路线图准确可用。
+- **核心创新**：`audit_route_topology.py` + `render_and_audit_svg.py` 双门禁闭环，缺失参数显式标注 `not_reported`。

@@ -115,3 +115,10 @@ python3 "$SKILL_DIR/scripts/build_result_json.py" \
 - `references/apparatus_symbols.json` & `references/flow_conventions.md`: 17 vector stencils, named port catalog, 7 colorblind-safe stream styles, and engineering drafting conventions.
 - `examples/minimal_apparatus_ir.json` & `examples/minimal_tech_route_ir.json`: `[EXAMPLE ONLY]` synthetic apparatus P&ID and 3-phase technical roadmap inputs.
  
+
+
+## 质量门禁、来源守恒与异常处置
+1. **来源绑定与零编造**：图中每个装置部件、参数、单位与步骤连接均须追溯至输入材料；材料未提供的参数显式标注 `not_reported` 或 `needs_human_review`，严禁脑补或平滑补全。
+2. **双校验闭环**：交付前必须依次运行 `scripts/audit_route_topology.py`（拓扑与参数溯源）与 `scripts/render_and_audit_svg.py`（SVG 可编辑性与越界检查），全部通过后再输出最终文件。
+3. **双交付标准**：同时交付分层可编辑 SVG 源文件与高清导出件（PNG/PDF）。
+4. **异常处置**：输入材料缺失或存在参数冲突时，保留冲突记录并在交付说明中显式标注，不擅自覆盖原文事实。
